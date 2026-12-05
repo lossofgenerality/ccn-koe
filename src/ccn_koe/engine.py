@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
+from . import accent
 from .voices import Voice
 
 RELEASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
@@ -81,7 +82,13 @@ class Engine:
         if len(text) > MAX_CHARS:
             raise ValueError(f"text longer than {MAX_CHARS} characters")
         f = 2 ** (voice.pitch / 12)  # < 1 lowers the pitch
-        audio, sr = self._k.create(text, voice=self.style(voice), speed=voice.speed / f, lang=voice.lang)
+        if voice.accent:
+            ph = accent.apply(self._k.tokenizer.phonemize(text, voice.lang), voice.accent)
+            audio, sr = self._k.create(ph, voice=self.style(voice), speed=voice.speed / f,
+                                       lang=voice.lang, is_phonemes=True)
+        else:
+            audio, sr = self._k.create(text, voice=self.style(voice), speed=voice.speed / f,
+                                       lang=voice.lang)
         if f != 1:
             # Play back at rate f: pitch and tempo both change by f; the tempo
             # change was compensated above by speaking at speed / f.

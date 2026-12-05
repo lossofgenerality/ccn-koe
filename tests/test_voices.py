@@ -30,3 +30,10 @@ def test_user_voice_overrides(tmp_path, monkeypatch):
 def test_pitch_range():
     with pytest.raises(ValueError):
         parse({"name": "x", "pitch": -9, "blend": {"jf_alpha": 1.0}})
+
+
+def test_accent_rules():
+    from ccn_koe.accent import apply
+    assert apply("ðə θɪŋ ɹɛd", 0) == "ðə θɪŋ ɹɛd"
+    assert apply("ðə θɪŋ ɹɛd", 1) == "zə sɪŋ ɾɛd"
+    assert apply("vˈʌl", 2) == "bˈaɾ"

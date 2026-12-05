@@ -1,6 +1,6 @@
 # CCN Koe (声)
 
-*Updated 5 December 2026, 03:20 (Dublin). By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory.*
+*Updated 5 December 2026, 03:35 (Dublin). By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory.*
 
 **Open-source voices for CCN's AI constructs**, run on our own machines: first Hoshino (English with a light Japanese accent), later Mochi and Onigiri. *Koe* is Japanese for "voice".
 
@@ -13,7 +13,7 @@
 ## 2. How a voice is made
 
 1. **The engine is Kokoro-82M** (weights Apache 2.0, commercial use allowed), through ONNX Runtime. Its 54 stock voices include British, American and Japanese speakers.
-2. **A construct's voice is a designed blend, not a copy of any real person.** Each voice is a TOML recipe: weights over stock voices that sum to 1 (`src/ccn_koe/voices/hoshino.toml`). Hoshino's is a British English voice blended with a Japanese one, speaking English: the Japanese weight sets how strong the accent is (0.30 is light; 1.0 is thick), and `pitch` (in semitones, negative is deeper) and `speed` set how old and deep the voice sounds.
+2. **A construct's voice is a designed blend, not a copy of any real person.** Each voice is a TOML recipe: weights over stock voices that sum to 1 (`src/ccn_koe/voices/hoshino.toml`). Hoshino's is a British English voice blended with a Japanese one, speaking English: the Japanese weight sets how strong the accent is (0.30 is light; 1.0 is thick), `accent` (0 to 2, `src/ccn_koe/accent.py`) changes the English sounds as a Japanese speaker often does, such as "th" to s or z and r to the Japanese flap, and `pitch` (in semitones, negative is deeper) and `speed` set how old and deep the voice sounds.
 3. **No cloning of real people's voices, and no Claude-written text as training data.** If we ever train a voice of our own, its recordings come from a voice actor with written consent.
 4. The choice of models, with their exact licences, is in `docs/models.md`.
 
