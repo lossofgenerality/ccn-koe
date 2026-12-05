@@ -1,0 +1,12 @@
+# Hoshino: English with a light Japanese accent.
+# A designed voice: a weighted blend of Kokoro-82M's stock voices (Apache 2.0).
+# Raising the jf_alpha weight thickens the accent; 0.30 is "light".
+# Recipe A-light of 5 December 2026, pending the owner's choice of sample.
+name = "hoshino"
+title = "Hikari Noor Hoshino, AI System Programming Laboratory"
+lang = "en-gb"
+speed = 0.95
+
+[blend]
+bf_emma = 0.70
+jf_alpha = 0.30

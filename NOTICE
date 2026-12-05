@@ -1,0 +1,14 @@
+CCN Koe
+Copyright 2026 Computational Classnotes
+Licensed under the Apache License, Version 2.0 (LICENSE).
+
+Third-party material, downloaded or installed, not included in this repository
+1. Kokoro-82M by hexgrad: model weights and voices, Apache License 2.0.
+   ONNX export from github.com/thewh1teagle/kokoro-onnx releases (model-files-v1.0).
+2. kokoro-onnx by thewh1teagle: MIT License.
+3. ONNX Runtime by Microsoft: MIT License.
+4. phonemizer-fork: GPL-3.0-or-later; espeak-ng (through espeakng-loader):
+   GPL-3.0-or-later. They turn English text into phonemes. They are separate
+   packages that pip installs; anyone who distributes a bundle containing them
+   must follow the GPL for that bundle. Apache 2.0 code may be combined with them.
+5. soundfile (BSD-3-Clause), NumPy (BSD-3-Clause).
