@@ -44,3 +44,10 @@ def test_http_api(engine):
         assert sr == 24000 and len(audio) > 1000
     finally:
         httpd.shutdown()
+
+
+def test_lower_pitch_is_longer_but_same_tempo(engine):
+    from ccn_koe.voices import parse
+    a0, _ = engine.speak("Good evening.", parse({"name": "a", "blend": {"jf_alpha": 1.0}}))
+    a1, _ = engine.speak("Good evening.", parse({"name": "b", "pitch": -2, "blend": {"jf_alpha": 1.0}}))
+    assert 0.85 < len(a1) / len(a0) < 1.15  # tempo kept within 15%

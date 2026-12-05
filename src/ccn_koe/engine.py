@@ -80,7 +80,14 @@ class Engine:
             raise ValueError("empty text")
         if len(text) > MAX_CHARS:
             raise ValueError(f"text longer than {MAX_CHARS} characters")
-        return self._k.create(text, voice=self.style(voice), speed=voice.speed, lang=voice.lang)
+        f = 2 ** (voice.pitch / 12)  # < 1 lowers the pitch
+        audio, sr = self._k.create(text, voice=self.style(voice), speed=voice.speed / f, lang=voice.lang)
+        if f != 1:
+            # Play back at rate f: pitch and tempo both change by f; the tempo
+            # change was compensated above by speaking at speed / f.
+            n = int(len(audio) / f)
+            audio = np.interp(np.linspace(0, len(audio) - 1, n), np.arange(len(audio)), audio)
+        return audio.astype(np.float32), sr
 
     def wav_bytes(self, text: str, voice: Voice) -> bytes:
         audio, sr = self.speak(text, voice)

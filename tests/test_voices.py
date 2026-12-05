@@ -25,3 +25,8 @@ def test_user_voice_overrides(tmp_path, monkeypatch):
     (tmp_path / "voices" / "h.toml").write_text(
         'name = "hoshino"\nspeed = 1.0\n[blend]\nbf_emma = 0.6\njf_alpha = 0.4\n')
     assert load_all()["hoshino"].blend["jf_alpha"] == 0.4
+
+
+def test_pitch_range():
+    with pytest.raises(ValueError):
+        parse({"name": "x", "pitch": -9, "blend": {"jf_alpha": 1.0}})

@@ -19,6 +19,13 @@ CANDIDATES = {
     "D-soft": {"bf_isabella": 0.60, "jf_nezumi": 0.40},
     "E-thick-reference": {"jf_alpha": 1.0},
 }
+# Second round (5 December 2026): E's accent, a little older and deeper.
+DEEPER = {
+    "E1-deeper": ({"jf_alpha": 1.0}, -1.0, 0.92),
+    "E2-deeper-older": ({"jf_alpha": 1.0}, -2.0, 0.90),
+    "E3-mature": ({"jf_alpha": 0.8, "jf_gongitsune": 0.2}, -1.5, 0.90),
+    "E4-lower-timbre": ({"jf_alpha": 0.8, "jm_kumo": 0.2}, -1.0, 0.90),
+}
 
 out = Path(sys.argv[1])
 out.mkdir(parents=True, exist_ok=True)
@@ -28,3 +35,8 @@ for name, blend in CANDIDATES.items():
     audio, sr = eng.speak(TEXT, v)
     sf.write(out / f"hoshino-{name}.wav", audio, sr)
     print(name, blend)
+for name, (blend, pitch, speed) in DEEPER.items():
+    v = parse({"name": name, "blend": blend, "speed": speed, "pitch": pitch, "lang": "en-gb"})
+    audio, sr = eng.speak(TEXT, v)
+    sf.write(out / f"hoshino-{name}.wav", audio, sr)
+    print(name, blend, pitch, speed)
