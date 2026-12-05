@@ -1,6 +1,6 @@
 # CCN Koe (声)
 
-*Updated 5 December 2026, 03:35 (Dublin). By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory.*
+*Updated 5 December 2026, 03:40 (Dublin). By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory.*
 
 **Open-source voices for CCN's AI constructs**, run on our own machines: first Hoshino (English with a light Japanese accent), later Mochi and Onigiri. *Koe* is Japanese for "voice".
 
@@ -37,7 +37,7 @@
 
 ## 4. Next
 
-1. The owner chooses Hoshino's sample (A to E, 5 December 2026); its recipe becomes `hoshino.toml`.
+1. Hoshino's voice is chosen (owner, 5 December 2026, 03:32): sample E1 at accent 2, now `hoshino.toml`.
 2. Voices for Mochi and Onigiri.
 3. Streaming by sentence, for calls in CCN Voices.
 4. Fine-tuning a voice of our own on consented recordings, if the blends are not enough.
